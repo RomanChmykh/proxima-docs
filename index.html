@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Proxima documentation</title>
+<meta name="description" content="Proxima for Unreal Engine: run a thousand AI characters. How to install, add and configure the plugin.">
+<link rel="canonical" href="https://romanchmykh.github.io/proxima-docs/">
+<link rel="icon" type="image/png" href="img/icon.png">
+<meta name="theme-color" content="#262425">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Proxima documentation">
+<meta property="og:description" content="AI and actor optimizer for Unreal Engine 5.3 to 5.9. How to install, add and configure it.">
+<meta property="og:url" content="https://romanchmykh.github.io/proxima-docs/">
+<meta property="og:image" content="https://romanchmykh.github.io/proxima-docs/img/social.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Protest+Strike&family=Inter:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1b1a1b);--ink:light-dark(#1d1c1d,#ecebec);--soft:light-dark(#5b5859,#b3b0b1);--line:light-dark(#dcd9da,#3b393a);--field:light-dark(#f2f1f1,#262425);--green:light-dark(#1b7a3c,#5aeb82);--dark:#262425;--yellow:#ffdc6e}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:76px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,'Segoe UI',Arial,sans-serif;overflow-x:clip}
+h1,h2,.big{font-family:'Protest Strike',Impact,'Arial Black',sans-serif;font-weight:400;line-height:1.05;text-wrap:balance}
+h2{font-size:clamp(30px,4.4vw,44px);margin:0 0 18px}h3{font-size:20px;line-height:1.3;margin:34px 0 8px}
+p,li{max-width:70ch}p{margin:0 0 14px}ol,ul{margin:0 0 16px;padding-left:22px}li{margin-bottom:7px}
+a{color:var(--green)}img{display:block;width:100%;height:auto}code{font:.9em Consolas,ui-monospace,monospace;background:var(--field);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+:focus-visible{outline:3px solid var(--green);outline-offset:2px}
+.wrap{max-width:1180px;margin:auto;padding-inline:20px}
+header.hero{position:relative;background:var(--dark);color:#fff;overflow:hidden}
+.hero img{position:absolute;inset:0;height:100%;object-fit:cover;object-position:50% 62%}
+.hero:after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,19,20,.88),rgba(20,19,20,.72) 32%,rgba(20,19,20,.1) 56%,rgba(20,19,20,.15) 66%,rgba(20,19,20,.85))}
+.hero .wrap{position:relative;z-index:1;min-height:min(80vh,max(640px,40vw));display:flex;flex-direction:column;justify-content:space-between;padding-block:40px 30px}
+.hero h1{font-size:clamp(56px,10vw,112px);margin:0}.hero p{font-size:clamp(18px,2.3vw,24px);line-height:1.35;max-width:25em;margin:10px 0 0}
+.facts{display:flex;flex-wrap:wrap;gap:12px 44px;margin:0}.facts div{font-size:15px}.facts dt{font:clamp(26px,3.6vw,38px)/1.1 'Protest Strike',Impact,sans-serif}.facts dd{margin:0}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}nav a{flex:none;padding:13px 11px;font-size:15px;color:var(--ink);text-decoration:none}nav a:hover{color:var(--green);text-decoration:underline}
+section{padding-block:clamp(44px,6vw,76px)}section.field{background:var(--field)}section.field code{background:var(--bg)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}.two.wide{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}
+figure{margin:0 0 20px}figcaption{font-size:14px;color:var(--soft);margin-top:7px}figure img{border-radius:4px}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;margin:0 0 20px;font-size:15.5px;line-height:1.45}th,td{text-align:start;padding:10px 12px 10px 0;border-bottom:1px solid var(--line);vertical-align:top}th{font-size:14px;color:var(--soft);font-weight:600}td:first-child{font-weight:600}
+.num td:not(:first-child),.num th:not(:first-child){text-align:end;font-variant-numeric:tabular-nums}
+.bars{display:grid;gap:9px;margin:0 0 12px}.bars div{display:grid;grid-template-columns:8.5em minmax(0,1fr);align-items:center;gap:12px;font-size:15px}.bars i{display:block;height:30px;background:var(--b,#46c873);color:#10240f;font:700 15px/30px Inter,sans-serif;padding-inline:9px;white-space:nowrap;min-width:max-content}
+.note{border-block:1px solid var(--line);padding:14px 0;margin:0 0 20px}.note p{margin:0}
+pre{overflow-x:auto;background:#1e1e1e;color:#d9d9d9;margin:0 0 18px;padding:16px;font:14px/1.5 Consolas,ui-monospace,monospace;border-radius:4px;tab-size:4}pre code{background:none!important;padding:0;font:inherit;overflow-wrap:normal}
+.code{position:relative}.code button{position:absolute;top:8px;right:8px;min-height:36px;padding:0 12px;border:0;border-radius:4px;background:#3a3a3a;color:#fff;font:600 14px Inter,sans-serif;cursor:pointer}.code button:hover{background:#505050}
+.tool{background:light-dark(#262425,#121112);color:#fff;padding:clamp(20px,3vw,34px);border-radius:6px}.tool label{display:block;font-size:15px;margin-bottom:4px}.tool .row{display:flex;flex-wrap:wrap;gap:16px 34px;margin-bottom:16px;align-items:end}.tool .row>*{flex:1 1 220px}
+.tool select{width:100%;min-height:44px;font:16px Inter,sans-serif;background:#3a3738;color:#fff;border:1px solid #6a6667;border-radius:4px;padding:0 10px}.tool input[type=range]{width:100%;height:44px;accent-color:#46c873;margin:0}.tool .see{display:flex;gap:10px;align-items:center;min-height:44px;margin:0}.tool .see input{width:22px;height:22px;accent-color:#46c873}
+.lane{position:relative;height:64px;display:flex;margin:4px 0 26px}.lane b{display:block;height:36px;font:600 13px/36px Inter,sans-serif;color:#1c1b1c;padding-inline:8px;overflow:hidden;white-space:nowrap}.lane u{position:absolute;top:-6px;width:4px;height:48px;background:#fff;box-shadow:0 0 0 2px #262425}.lane s{position:absolute;top:44px;text-decoration:none;font-size:13px;transform:translateX(-50%);white-space:nowrap}
+.now{font:clamp(24px,3vw,32px)/1.15 'Protest Strike',Impact,sans-serif;margin:0 0 12px}.runs{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px 26px;margin:0}.runs div{border-top:1px solid #565253;padding-top:8px}.runs dt{font-size:14px;color:#c9c6c7}.runs dd{margin:0;font-weight:600}
+details{border-bottom:1px solid var(--line)}summary{cursor:pointer;padding:15px 0;font-weight:600;font-size:17px}details p{padding-bottom:6px}
+footer{background:var(--dark);color:#ddd;padding-block:34px;font-size:15px}footer p{margin:0 0 6px}
+@media(max-width:820px){.two,.two.wide{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){body{font-size:16px}table{font-size:14.5px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;font-weight:400;color:var(--soft)}.bars div{grid-template-columns:6em minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+<img src="img/cover.jpg" alt="A golden character in front of hundreds of running bots. Near bots are green, farther ones yellow, orange, red and blue.">
+<div class="wrap">
+<div><h1>Proxima</h1><p>An AI and actor optimizer for Unreal Engine. Characters cost less the farther away and the less visible they are.</p></div>
+<dl class="facts"><div><dt>12 to 205 FPS</dt><dd>1000 bots, Full HD, demo map</dd></div><div><dt>1 component</dt><dd>no manager, no code needed</dd></div><div><dt>UE 5.3 to 5.9</dt><dd>for Windows</dd></div></dl>
+</div>
+</header>
+
+<nav aria-label="Sections"><div class="wrap"><a href="#what">What it does</a><a href="#speed">Performance</a><a href="#install">Install</a><a href="#add">Add</a><a href="#configure">Configure</a><a href="#presets">Presets</a><a href="#multiplayer">Multiplayer</a><a href="#code">Blueprint and C++</a><a href="#spawner">Spawner</a><a href="#check">Check it</a><a href="#faq">Questions</a></div></nav>
+
+<main>
+<section id="what"><div class="wrap">
+<h2>Every actor costs as much as it matters right now</h2>
+<div class="two"><div>
+<p>An AI character normally costs the same whether the player sees it or not. It animates, moves, collides, casts a shadow and thinks. With a few hundred of them the game becomes slow.</p>
+<p>Proxima asks two questions about every actor: <b>how far away is the nearest player</b>, and <b>does any player see it</b>. The answers put the actor into a layer, and every layer switches some of its features down. When a player returns, the original values of the actor come back.</p>
+<ul>
+<li><b>Near</b>: full quality.</li>
+<li><b>Middle layers</b>: slower animation, no shadow, cheaper movement, lower mesh detail.</li>
+<li><b>Out of sight</b>: the pose freezes, a cheaper layer is used, movement can stop.</li>
+<li><b>Far away</b>: the actor sleeps, or it is removed and comes back later with its saved state.</li>
+</ul>
+<p>It works for AI characters, animals, props, pickups and any other actor.</p>
+</div><figure><img src="img/cone.jpg" alt="View from above: a green zone shows what the player sees. Bots inside are active, bots outside are dark." loading="lazy"><figcaption>Seen from above. The green zone is what the player really sees. Dark bots are out of sight and cost very little.</figcaption></figure></div>
+</div></section>
+
+<section id="speed" class="field"><div class="wrap">
+<h2>1000 bots: from 12 to 205 FPS</h2>
+<div class="two"><div>
+<div class="bars"><div><span>Without</span><i style="width:5.7%;--b:#ff8a80">12 FPS</i></div><div><span>Bots' own profiles</span><i style="width:98%">205 FPS</i></div><div><span>Basic</span><i style="width:94.7%">198 FPS</i></div><div><span>Aggressive</span><i style="width:100%">209 FPS</i></div><div><span>Extreme</span><i style="width:98.3%">206 FPS</i></div></div>
+<p>Demo map, 1920 x 1080, packaged Shipping build, Unreal Engine 5.9, Ryzen 9 7950X3D, RTX 4070 Ti SUPER. The graphics card is the limit in all four modes with Proxima. In 2560 x 1440 the result is 12 without and 137 with Proxima.</p>
+<p>Proxima itself needs 0.01 to 0.04 ms per frame for these 1000 bots.</p>
+<p>Your game has other content, so your numbers will differ. The demo contains the benchmark: press 9 and compare on your own computer.</p>
+</div><div class="two" style="gap:14px"><figure><img src="img/off.jpg" alt="Hundreds of bots, all at full quality" loading="lazy"><figcaption>Without Proxima: 5 FPS</figcaption></figure><figure><img src="img/on.jpg" alt="The same crowd with layer colors" loading="lazy"><figcaption>With Proxima: 116 FPS</figcaption></figure><p style="grid-column:1/-1;font-size:14px;color:var(--soft)">Another scene of the demo: 1250 bots, 2560 x 1440, all layer distances halved. The colors show the layers and are only a debug view.</p></div></div>
+</div></section>
+
+<section id="install"><div class="wrap"><div class="two">
+<div><h2>Install</h2>
+<ol><li>Install Proxima to your engine version from the Epic Games Launcher: <b>Library &gt; Fab Library</b>.</li><li>Open your project, go to <b>Edit &gt; Plugins</b>, enable <b>Proxima</b> and restart the editor.</li><li>To open the demo, enable <b>Show Engine Content</b> and <b>Show Plugin Content</b> in the settings of the Content Browser. The demo map is <code>Proxima Content/Demo/Maps/L_ProximaDemo</code>.</li></ol>
+<p>C++ projects add <code>"Proxima"</code> to the dependencies in <code>Build.cs</code>.</p></div>
+<div><h3 style="margin-top:0">Requirements</h3><table><tbody><tr><td>Engine</td><td>Unreal Engine 5.3, 5.4, 5.5, 5.6, 5.7, 5.8, 5.9</td></tr><tr><td>Platform</td><td>Windows (Win64)</td></tr><tr><td>Project</td><td>Blueprint or C++</td></tr><tr><td>Network</td><td>Single player, listen server, dedicated server</td></tr><tr><td>Source code</td><td>Included</td></tr></tbody></table></div>
+</div></div></section>
+
+<section id="add" class="field"><div class="wrap">
+<h2>Add it to a character</h2>
+<div class="two"><div>
+<ol><li>Open the Blueprint of your character.</li><li>Press <b>+ Add</b> in the Components panel and choose <b>Proxima Agent</b>.</li><li>Press Play.</li></ol>
+<p>That is all. Players are found automatically, and a built-in profile with four layers is used until you make your own.</p>
+<p>To see it work, open the console and type <code>proxima.Tint 1</code>. Every actor gets the color of its layer: green, yellow, orange, red, and blue for sleeping ones.</p>
+<h3>Actors that must never be optimized</h3>
+<p>Give a boss or a companion the actor tag <code>IgnoreOptimization</code>. For a while only, for example during a fight or a cutscene, use the node <b>Set Optimization Enabled</b>.</p>
+</div><figure><img src="img/component.jpg" alt="Components panel of a character with the Proxima Agent component selected" loading="lazy" style="max-width:520px"><figcaption>One component on the character. The player needs nothing.</figcaption></figure></div>
+</div></section>
+
+<section id="configure"><div class="wrap">
+<h2>Configure layers in a profile</h2>
+<div class="two wide"><div>
+<p>A profile is an asset with a list of distances. Create one with <b>right click &gt; Miscellaneous &gt; Data Asset &gt; ProximaProfile</b>, or copy a preset from <code>Proxima Content/Demo/Profiles</code>.</p>
+<h3>What a layer can change</h3>
+<table><tbody>
+<tr><td>Animation</td><td>Full, reduced rate or paused. Skip the Post Process Anim Blueprint</td></tr>
+<tr><td>Mesh</td><td>Lowest level of detail, shadows, visibility</td></tr>
+<tr><td>Collision</td><td>Collision of the mesh, collision of the whole actor</td></tr>
+<tr><td>Movement</td><td>Update rate, walking on the navmesh, fewer simulation steps, off</td></tr>
+<tr><td>AI</td><td>Behavior Tree or State Tree paused. It continues where it was</td></tr>
+<tr><td>Tick</td><td>Slower or no tick of the actor</td></tr></tbody></table>
+<h3>What happens out of sight</h3>
+<table><tbody>
+<tr><td>Pause animation</td><td>On by default</td></tr>
+<tr><td>Cheaper layer</td><td>On by default, one layer cheaper</td></tr>
+<tr><td>Stop movement</td><td>Off by default. The largest saving, but bots behind the player stand still</td></tr></tbody></table>
+<h3>What happens far away</h3>
+<table class="stack"><thead><tr><th>Choice</th><th>The actor</th><th>Good for</th></tr></thead><tbody>
+<tr><td>Keep last layer</td><td>Keeps running in the cheapest layer</td><td>Few actors that must always act</td></tr>
+<tr><td>Hibernate</td><td>Stays in memory with everything off, wakes up at once</td><td>Hundreds of actors</td></tr>
+<tr><td>Despawn</td><td>Is removed and returns with its <b>SaveGame</b> variables</td><td>Thousands of actors, large worlds</td></tr></tbody></table>
+<h3>Where to assign a profile</h3>
+<p>The first one that exists is used:</p>
+<ol><li>The node <b>Set Proxima Profile Override</b>, for all actors at once. Ideal for a graphics quality menu.</li><li><b>Profile Override</b> or <b>Profile</b> in the component, for one kind of actor.</li><li><b>Project Settings &gt; Plugins &gt; Proxima &gt; Default Profile</b>, for the whole project.</li></ol>
+</div><figure><img src="img/profile.jpg" alt="Profile asset with an opened layer in the Details panel" loading="lazy"><figcaption>A profile with one opened layer.</figcaption></figure></div>
+</div></section>
+
+<section id="presets" class="field"><div class="wrap">
+<h2>Try the presets</h2>
+<p>Move the bot away from the player and see what it still runs.</p>
+<div class="tool">
+<div class="row"><div><label for="preset">Preset</label><select id="preset"><option>Basic</option><option>Aggressive</option><option>Extreme</option></select></div><div><label for="distance">Distance to the player: <b id="meters"></b></label><input id="distance" type="range" min="0" max="100" value="22"></div><label class="see" for="seen"><input id="seen" type="checkbox" checked> A player sees the bot</label></div>
+<div class="lane" id="lane" aria-hidden="true"></div>
+<p class="now" id="now" aria-live="polite"></p><dl class="runs" id="runs"></dl>
+</div>
+<p style="margin-top:18px"><b>Basic</b> has the values of the built-in profile. In <b>Aggressive</b> and <b>Extreme</b> bots that nobody sees do not move. Closer than 8 m a bot always counts as seen. All values can be changed.</p>
+</div></section>
+
+<section id="multiplayer"><div class="wrap">
+<h2>In multiplayer the server looks through every player</h2>
+<div class="two"><div>
+<table><tbody>
+<tr><td>Nobody sees the bot</td><td>It is optimized</td></tr>
+<tr><td>One player sees it</td><td>It works in the layer of this player</td></tr>
+<tr><td>Several players see it</td><td>It works for the player who needs the best quality</td></tr>
+<tr><td>Far from everybody</td><td>It sleeps or is removed for all</td></tr></tbody></table>
+<p>So a player far away never makes a bot worse for the player next to it. For very large crowds there is the opposite rule, <b>Lowest Quality</b>: the most optimized player of those who see the bot decides.</p>
+<p>Every client also optimizes its own picture: animation, shadows and mesh detail.</p>
+<p>There is nothing to set up. Add the component to a replicated character. Dedicated and listen servers are supported.</p>
+</div><figure><img src="img/multiplayer.jpg" alt="Two players on one map, each with their own view zone and rings" loading="lazy"><figcaption>Two players on one server. Bots that one of them sees are active.</figcaption></figure></div>
+</div></section>
+
+<section id="code" class="field"><div class="wrap">
+<h2>Use it from Blueprint and C++</h2>
+<p>You do not need code to use Proxima. If you want to react to it, there are 67 nodes, and each of them is also a C++ function.</p>
+<div class="two"><figure><img src="img/LayerChanged.jpg" alt="Blueprint graph: On Layer Changed switches the tick of the actor" loading="lazy"><figcaption>Your own optimization next to the built-in ones.</figcaption></figure><figure><img src="img/Combat.jpg" alt="Blueprint graph: Set Optimization Enabled during a fight" loading="lazy"><figcaption>Full quality while the character fights.</figcaption></figure></div>
+<div class="code"><button type="button" id="copy">Copy</button><pre><code id="source">AGuardCharacter::AGuardCharacter()
+{
+	Proxima = CreateDefaultSubobject&lt;UProximaAgentComponent&gt;(TEXT("Proxima"));
+}
+
+void AGuardCharacter::SetInCombat(bool bInCombat)
+{
+	// Full quality while the guard fights.
+	Proxima-&gt;SetOptimizationEnabled(!bInCombat);
+}</code></pre></div>
+<div class="note"><p><b>AI on your own timers?</b> Behavior Trees and State Trees are paused automatically. Before your own logic runs, ask the node <b>Is Proxima AI Logic Allowed</b>.</p></div>
+</div></section>
+
+<section id="spawner"><div class="wrap"><div class="two">
+<div><h2>Spawner included</h2>
+<p><b>BP_ProximaSpawner</b> is made only with Blueprints, so you can open and change it. Drag it into the level, choose the class and the number of actors.</p>
+<ul><li>Starts with the game, when a player comes close, when a player enters a region, or when you call it.</li><li>Random points in a box, or your own points that you move in the viewport.</li><li>Puts actors on the ground or on the navmesh.</li><li>Respawns killed actors one by one or as a group.</li><li>When the last player leaves a region, the actors are stored. The same ones return later.</li></ul>
+<p>Proxima works with any other spawner too.</p></div>
+<figure><img src="img/spawner.jpg" alt="Settings of the spawner in the Details panel" loading="lazy" style="max-width:560px"><figcaption>The settings of the spawner.</figcaption></figure>
+</div></div></section>
+
+<section id="check" class="field"><div class="wrap">
+<h2>See that it works</h2>
+<div class="two"><figure><img src="img/debug.jpg" alt="Debug view with colored bots, boxes and the green view zone" loading="lazy"><figcaption>Debug view with layer colors in the demo.</figcaption></figure><div>
+<table><thead><tr><th>Console command</th><th>Shows</th></tr></thead><tbody>
+<tr><td><code>proxima.Tint 1</code></td><td>Actors in the color of their layer</td></tr>
+<tr><td><code>proxima.Debug 2</code></td><td>Boxes, layer rings, statistics</td></tr>
+<tr><td><code>proxima.Telemetry</code></td><td>Counters and timings in the log</td></tr>
+<tr><td><code>proxima.Benchmark</code></td><td>Compares off, on and your profiles</td></tr>
+<tr><td><code>proxima.Enabled 0</code></td><td>Switches Proxima off to compare</td></tr></tbody></table>
+<p>The same tools exist as nodes for your own debug menu.</p></div></div>
+</div></section>
+
+<section id="faq"><div class="wrap">
+<h2>Questions</h2>
+<details><summary>Do I have to change my characters or their AI?</summary><p>No. Add the component. There is no parent class to use. Only AI that runs on its own timers or in Tick should ask Proxima before it thinks.</p></details>
+<details><summary>Will players notice it?</summary><p>Near actors stay at full quality, and visible actors are never frozen by the presets up to the last layer. If you notice a change, move the distance of that layer farther away. The last layer should end where actors are small or covered.</p></details>
+<details><summary>Bots behind the player stand still. Why?</summary><p>The option <b>Stop Movement When Not Visible</b> is on in the profile. The presets Aggressive and Extreme use it. Switch it off for bots that must arrive somewhere.</p></details>
+<details><summary>Do Behavior Trees start again?</summary><p>After hibernation they continue where they were. After a despawn the actor is new, so its tree starts again, with your SaveGame variables restored.</p></details>
+<details><summary>Does it work with modular characters and MetaHumans?</summary><p>Characters made of several skeletal meshes are handled together, with Leader Pose, Copy Pose From Mesh or a retargeter. MetaHumans use the same techniques but have not been tested separately.</p></details>
+<details><summary>Does it work with Mass or instanced crowds?</summary><p>No. Proxima optimizes actors. It is made for characters with normal gameplay: AI Controller, Character Movement, Animation Blueprint.</p></details>
+<details><summary>Which cost does it reduce?</summary><p>Mostly the game thread: animation, movement, collision and AI. Shadows and mesh detail also help the render thread and the graphics card.</p></details>
+<details><summary>Can I delete the demo?</summary><p>Yes, the folder <code>Demo</code>. Copy the presets first if you use them.</p></details>
+<details><summary>Where are all fields and nodes explained?</summary><p>In the folder <code>Docs</code> of the plugin: an illustrated guide for the first steps, and the technical documentation with every field, node and command, Blueprint and C++ examples and troubleshooting.</p></details>
+</div></section>
+</main>
+
+<footer><div class="wrap"><p><b>Proxima 1.0.0</b></p><p>AI and Actor Optimizer for Unreal Engine. Copyright 2026 Roman Chmykh.</p><p>For support use the contact on the product page on Fab.</p></div></footer>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+const colors = ["#5aeb82", "#ffde32", "#ff9632", "#ff6f69", "#8fa9ff"], names = ["Near", "Mid", "Far", "Distant", "Asleep"];
+const yes = "on", no = "off";
+// One value per layer: the numbers of the preset assets in the plugin.
+const presets = {
+	Basic: {to: [15, 30, 50, 80], anim: ["every frame", "30 per second", "15 per second", "7 per second"], shadow: [yes, no, no, no], lod: [0, 0, 1, 2], hit: [yes, yes, no, no], move: ["every frame", "50 per second", "30 per second, navmesh", "20 per second, navmesh"], tick: ["original", "original", "every 0.1 s", "every 0.25 s"], stop: false},
+	Aggressive: {to: [15, 30, 50, 80], anim: ["every frame", "20 per second", "10 per second", "5 per second"], shadow: [yes, no, no, no], lod: [0, 0, 1, 2], hit: [yes, no, no, no], move: ["every frame", "40 per second, navmesh", "20 per second, navmesh", "20 per second, navmesh"], tick: ["original", "original", "every 0.2 s", "every 0.4 s"], stop: true},
+	Extreme: {to: [10, 25, 45, 70], anim: ["30 per second", "10 per second", "5 per second", "3 per second"], shadow: [yes, no, no, no], lod: [1, 2, 3, 3], hit: [no, no, no, no], move: ["40 per second, navmesh", "20 per second, navmesh", "20 per second, navmesh", "20 per second, navmesh"], tick: ["original", "every 0.2 s", "every 0.4 s", "every 0.5 s"], stop: true}
+};
+const draw = () => {
+	const p = presets[$("preset").value], d = +$("distance").value, seen = $("seen").checked || d <= 8;
+	const near = p.to.findIndex(m => d <= m), asleep = near < 0;
+	const layer = asleep ? 4 : seen ? near : Math.min(near + 1, 3);
+	$("meters").textContent = d + " m";
+	$("lane").innerHTML = [...p.to, 100].map((m, i, all) => `<b style="width:${m - (all[i - 1] || 0)}%;background:${colors[i]}">${names[i]}</b>`).join("") + p.to.map(m => `<s style="left:${m}%">${m} m</s>`).join("") + `<u style="left:calc(${d}% - 2px)"></u>`;
+	$("now").textContent = asleep ? "Asleep: everything is off" : `Layer ${names[layer]}${seen ? "" : ", nobody sees it"}`;
+	const rows = asleep ? [["Animation", no], ["Shadow", no], ["Collision", no], ["Movement", no], ["AI", "paused"], ["Actor tick", no]] : [
+		["Animation", seen ? p.anim[layer] : "paused"], ["Shadow", p.shadow[layer]], ["Best mesh LOD", p.lod[layer]], ["Mesh collision", p.hit[layer]],
+		["Movement", !seen && p.stop ? "stopped" : p.move[layer]], ["AI", "running"], ["Actor tick", p.tick[layer]]];
+	$("runs").innerHTML = rows.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join("");
+};
+for (const id of ["preset", "distance", "seen"]) $(id).addEventListener("input", draw);
+draw();
+$("copy").addEventListener("click", async () => {
+	try { await navigator.clipboard.writeText($("source").textContent); $("copy").textContent = "Copied"; }
+	catch { getSelection().selectAllChildren($("source")); $("copy").textContent = "Selected"; }
+	setTimeout(() => $("copy").textContent = "Copy", 1600);
+});
+for (const table of document.querySelectorAll(".stack")) for (const row of table.tBodies[0].rows) [...row.cells].forEach((c, i) => c.dataset.l = table.tHead.rows[0].cells[i].textContent);
+}
+</script>
+</body>
+</html>
